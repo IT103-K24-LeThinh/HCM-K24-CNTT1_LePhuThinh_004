@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <h2 style="display: flex; text-align: center" th:text="${isEdit} ? 'Update Device' : 'Add Device'"></h2>
+    <form th:action="${isEdit} ? '/device/form/update' : '/device/create'" th:object="${device}" method="post">
+        <div>
+            <div th:if="${isEdit}">
+                <label>ID:</label>
+                <span th:text="*{id}"></span>
+            </div>
+            <input type="text" hidden="hidden" th:field="*{id}" name="id">
+        </div>
+        <div>
+            <label style="display: block">DeviceName:</label>
+            <input type="text" name="deviceName" th:field="*{deviceName}">
+            <p style="color: red" th:if="${#fields.hasErrors('deviceName')}" th:errors="*{deviceName}"></p>
+        </div>
+
+        <div>
+            <label style="display: block">Brand:</label>
+            <input type="text" name="brand" th:field="*{brand}">
+            <p style="color: red" th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}"></p>
+        </div>
+
+        <div>
+            <label style="display: block">Price:</label>
+            <input type="number" name="price" th:field="*{price}">
+            <p style="color: red" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+        </div>
+
+        <div>
+            <label style="display: block">DeviceImage:</label>
+            <input type="file" name="deviceImage" th:field="*{deviceImage}">
+            <p style="color: red" th:if="${#fields.hasErrors('deviceImage')}" th:errors="*{deviceImage}"></p>
+        </div>
+
+        <button type="submit">Save</button>
+    </form>
+</main>
+</body>
+</html>

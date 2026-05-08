@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}"
+>
+
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <main layout:fragment="content">
+        <div style="{display: flex; justify-content: space-between}">
+            <form action="/device" method="get">
+                <input type="text" name="search" placeholder="Search" th:value="${search}">
+                <button type="submit">Search</button>
+            </form>
+
+            <a href="/device/form/create"><button>Add</button></a>
+        </div>
+        <table border="1">
+            <tr>
+                <th>STT</th>
+                <th>DeviceName</th>
+                <th>Brand</th>
+                <th>Price</th>
+                <th>DeviceImage</th>
+                <th>Hành Động</th>
+            </tr>
+
+            <tr th:each="item : ${deviceList}">
+                <td th:text="${item.id}"></td>
+                <td th:text="${item.deviceName}"></td>
+                <td th:text="${item.brand}"></td>
+                <td th:text="${item.price}"></td>
+                <td><img th:src="${item.getDeviceImage()}" height="50" width="50" alt=""></td>
+                <td>
+                    <a th:href="@{/device/form/update/{id}(id=${item.getId()})}">
+                        <button>Sửa</button>
+                    </a>
+
+                    <a th:href="@{/device/delete/{id}(id=${item.getId()})}" onclick="return confirm('Bạn có muốn xoá thiết bị này không')">
+                        <button>Xoá</button>
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </main>
+</body>
+</html>
